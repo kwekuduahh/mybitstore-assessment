@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 export default function Navbar() {
     return (
         <header className="container">
-            <div className="flex justify-between items-center p-4">
-                <div className="flex items-center p-4">
+            <div className="flex justify-between items-center py-4">
+                <div className="flex items-center">
                     <Link href="/">
                         <Image src="/mbs-logo.c8407159_white.svg" alt="Logo" width={100} height={100} className="w-auto h-auto" loading="eager" />
                     </Link>
