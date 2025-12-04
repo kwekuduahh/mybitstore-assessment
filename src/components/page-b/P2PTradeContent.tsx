@@ -12,7 +12,7 @@ export default function P2PTradeContent() {
     const [filteredAdvertisers, setFilteredAdvertisers] = useState<Advertiser[]>(mockAdvertisers as Advertiser[]);
 
     return (
-        <div className="w-full py-12 space-y-6">
+        <div className="w-full py-12 md:px-6 space-y-6">
             <div className="flex flex-col-reverse md:flex md:flex-row md:items-center md:justify-between bg-mbs-font-secondary/10 rounded-lg p-4">
                 <div className="flex flex-col items-start justify-center gap-y-2 w-full">
                     <h1 className="text-2xl md:text-4xl">Explore 2000+ P2P Offers</h1>

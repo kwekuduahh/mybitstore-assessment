@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Currency, PaymentService } from "@/components/page-a/types";
 import Image from "next/image";
-import { Activity, useEffect } from "react";
+import { Activity, useCallback, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Button } from "@/components/ui/button";
@@ -43,17 +43,17 @@ export default function BuyForm() {
         {
             option: 'GHS',
             value: 'GHS',
-            icon: '/cedi-com.svg',
+            icon: '',
         },
         {
             option: 'NGN',
             value: 'NGN',
-            icon: '/naira-com.svg',
+            icon: '',
         },
         {
             option: 'RAND',
             value: 'RAND',
-            icon: '/rand-com.svg',
+            icon: '',
         },
     ]
 
@@ -86,8 +86,8 @@ export default function BuyForm() {
             buyAmount: 0.00,
             receiveCurrency: 'BTC',
             receiveAmount: 0.00,
-            paymentMethod: 'Mobile_Money',
         },
+        mode: 'onChange',
     })
 
     // eslint-disable-next-line react-hooks/incompatible-library
@@ -99,7 +99,7 @@ export default function BuyForm() {
         console.log('data: ', data);
     };
 
-    const getReceiveBaseRate = (receiveCurrency: string, buyCurrency: string) => {
+    const getReceiveBaseRate = useCallback((receiveCurrency: string, buyCurrency: string) => {
         switch (receiveCurrency) {
             case 'USDT':
                 if (buyCurrency === 'USD') {
@@ -137,15 +137,15 @@ export default function BuyForm() {
             default:
                 return 0.00001;
         }
-    }
+    }, []);
 
     const getReceiveAmount = (receiveCurrency: string, buyCurrency: string, buyAmount: number) => {
         return Number((buyAmount / getReceiveBaseRate(receiveCurrency, buyCurrency)).toFixed(4));
-    }
+    };
 
     useEffect(() => {
         getReceiveBaseRate(receiveCurrency, buyCurrency);
-    }, [receiveCurrency, buyCurrency]);
+    }, [receiveCurrency, buyCurrency, buyAmount, getReceiveBaseRate]);
 
 
     return (
@@ -194,9 +194,12 @@ export default function BuyForm() {
                                                 <Input
                                                     type="number"
                                                     className="border-none w-full focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 text-mbs-font-secondary"
-                                                    placeholder={String(field.value)}
+                                                    placeholder='0.00'
                                                     value={field.value}
-                                                    onChange={(e) => field.onChange(e.target.value)}
+                                                    onChange={(e) => {
+                                                        field.onChange(Number(e.target.value))
+                                                        form.setValue('receiveAmount', getReceiveAmount(receiveCurrency, buyCurrency, Number(e.target.value)));
+                                                    }}
                                                     disabled={form.formState.isSubmitting}
                                                 />
                                             </FormControl>
@@ -208,7 +211,7 @@ export default function BuyForm() {
                                 <span className="text-mbs-font-primary/70 text-sm">{`200 - 29,500 ${form.watch('buyCurrency')}`}</span>
                             </Activity>
                             <Activity mode={form.formState.errors.buyAmount ? 'visible' : 'hidden'}>
-                                <span className="text-mbs-font-primary/70 text-sm">{form.formState.errors.buyAmount?.message}</span>
+                                <span className=" text-sm text-red-500">{form.formState.errors.buyAmount?.message}</span>
                             </Activity>
                         </div>
                     </div>
@@ -248,14 +251,16 @@ export default function BuyForm() {
                                     name="receiveAmount"
                                     render={({ field }) => (
                                         <FormItem className="w-full">
-                                            <Input
-                                                type="number"
-                                                className="border-none w-full focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 text-mbs-font-secondary"
-                                                placeholder={String(field.value)}
-                                                value={Number(getReceiveAmount(receiveCurrency, buyCurrency, buyAmount)?.toFixed(2))}
-                                                onChange={(e) => field.onChange(e.target.value)}
-                                                disabled={form.formState.isSubmitting}
-                                            />
+                                            <FormControl>
+                                                <Input
+                                                    type="number"
+                                                    className="border-none w-full focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 text-mbs-font-secondary"
+                                                    placeholder='0.00'
+                                                    value={Number(getReceiveAmount(receiveCurrency, buyCurrency, buyAmount)?.toFixed(2))}
+                                                    onChange={(e) => field.onChange(Number(e.target.value))}
+                                                    disabled={form.formState.isSubmitting}
+                                                />
+                                            </FormControl>
                                         </FormItem>
                                     )}
                                 />
@@ -290,11 +295,10 @@ export default function BuyForm() {
                     </div>
                 </div>
                 <div className="mt-4">
-                    <Button type="submit" disabled={form.formState.isSubmitting || !form.formState.isValid} variant={'default'} size={'lg'} className="max-w-40 w-full rounded-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">Buy</Button>
+                    <Button type="submit" disabled={form.formState.isSubmitting || !form.formState.isValid} variant={'default'} size={'lg'} className="md:max-w-40 w-full h-20 rounded-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-lg md:text-md">Buy</Button>
                 </div>
 
-                <pre>{JSON.stringify(form.formState.isValid, null, 2)}</pre>
-                <pre>{JSON.stringify(form.watch(), null, 2)}</pre>
+                {/* <pre>{JSON.stringify(form.watch(), null, 2)}</pre> */}
             </form>
         </Form>
     );

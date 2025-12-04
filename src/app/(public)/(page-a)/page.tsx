@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BuySell() {
   return (
     <div className="flex flex-1 grow">
-      <main className="flex flex-col items-start justify-between w-full px-6 md:px-0">
+      <main className="flex flex-col items-start justify-between w-full px-6">
         <div className="section-box w-full py-12 space-y-6">
           <div className="flex flex-col-reverse md:flex md:flex-row md:items-center md:justify-between w-full">
             <div className="flex flex-col items-start justify-center gap-y-2 w-full">
