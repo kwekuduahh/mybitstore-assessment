@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function Footer() {
     return (
         <footer className="bg-[#212741]">
-            <section className="section-box py-12">
+            <section className="section-box py-12 px-6">
                 <div className="flex flex-row justify-between items-start px-6 md:px-0 w-full flex-wrap gap-4 mb-6">
                     <div className="flex flex-col items-start gap-5">
                         <Image src="/mbs-logo.c8407159_white.svg" alt="Logo" width={100} height={100} className="w-auto h-auto" loading="eager" />

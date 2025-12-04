@@ -8,7 +8,7 @@ export default function BuySellOptions() {
 
     return (
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "buy" | "sell")}>
-            <TabsList className="gap-2.5">
+            <TabsList className="gap-2.5 w-full md:w-fit">
                 <TabsTrigger value="buy">Buy</TabsTrigger>
                 <TabsTrigger value="sell">Sell</TabsTrigger>
             </TabsList>

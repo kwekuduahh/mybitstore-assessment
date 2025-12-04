@@ -4,16 +4,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
+import { MobileNavMenu } from "./MobileNavMenu";
+import { TextAlignJustify } from "lucide-react";
 
 export default function Navbar() {
     return (
-        <header className="section-box">
+        <header className="section-box px-6">
             <div className="flex justify-between items-center py-4">
                 <div className="flex items-center">
                     <Link href="/">
                         <Image src="/mbs-logo.c8407159_white.svg" alt="Logo" width={100} height={100} className="w-auto h-auto" loading="eager" />
                     </Link>
-                    <nav className="flex justify-between items-center p-4">
+                    <nav className="hidden md:flex justify-between items-center p-4">
                         <NavigationMenu>
                             <NavigationMenuList className="flex-wrap">
                                 <NavigationMenuItem>
@@ -71,7 +73,7 @@ export default function Navbar() {
                         </NavigationMenu>
                     </nav>
                 </div>
-                <div className="flex justify-between items-center gap-3 p-4">
+                <div className="hidden md:flex justify-between items-center gap-3 p-4">
                     <Button variant='ghost'>
                         <Link href="https://app.mybitstore.com/">Login</Link>
                     </Button>
@@ -79,6 +81,11 @@ export default function Navbar() {
                         <Link href="https://app.mybitstore.com/auth/register">Get Started</Link>
                     </Button>
                 </div>
+                <MobileNavMenu trigger={
+                    <Button variant='ghost' className="border-none focus:border-none focus:ring-0 focus:outline-none md:hidden w-full max-w-10 h-fit p-1">
+                        <TextAlignJustify className="w-10 h-10" />
+                    </Button>}
+                />
             </div>
         </header>
     )
