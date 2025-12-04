@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
     return (
-        <header className="container">
+        <header className="section-box">
             <div className="flex justify-between items-center py-4">
                 <div className="flex items-center">
                     <Link href="/">
@@ -18,19 +18,19 @@ export default function Navbar() {
                             <NavigationMenuList className="flex-wrap">
                                 <NavigationMenuItem>
                                     <NavigationMenuTrigger>Buy Crypto</NavigationMenuTrigger>
-                                    <NavigationMenuContent>
-                                        <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                                    <NavigationMenuContent className="bg-[#212741]">
+                                        <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[1fr_1fr]">
                                             <li className="row-span-3">
                                                 <NavigationMenuLink asChild>
                                                     <Link
-                                                        className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
+                                                        className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
                                                         href="/"
                                                     >
-                                                        <div className="mb-2 text-lg font-medium sm:mt-4 text-black">
-                                                            shadcn/ui
+                                                        <div className="mb-2 text-lg font-medium sm:mt-4 text-mbs-font-primary">
+                                                            Buy & Sell Bitcoin
                                                         </div>
                                                         <p className="text-sm leading-tight text-mbs-font-secondary">
-                                                            Beautifully designed components built with Tailwind CSS.
+                                                            Buy and sell Bitcoin directly with other users in a secure and transparent way.
                                                         </p>
                                                     </Link>
                                                 </NavigationMenuLink>
@@ -38,14 +38,14 @@ export default function Navbar() {
                                             <li className="row-span-3">
                                                 <NavigationMenuLink asChild>
                                                     <Link
-                                                        className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
+                                                        className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md  p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
                                                         href="/"
                                                     >
-                                                        <div className="mb-2 text-lg font-medium sm:mt-4 text-black">
-                                                            shadcn/ui
+                                                        <div className="mb-2 text-lg font-medium sm:mt-4 text-mbs-font-primary">
+                                                            Buy & Sell USDT
                                                         </div>
                                                         <p className="text-sm leading-tight text-mbs-font-secondary">
-                                                            Beautifully designed components built with Tailwind CSS.
+                                                            Buy and sell USDT directly with other users in a secure and transparent way.
                                                         </p>
                                                     </Link>
                                                 </NavigationMenuLink>
@@ -55,7 +55,7 @@ export default function Navbar() {
                                 </NavigationMenuItem>
                                 <NavigationMenuItem>
                                     <NavigationMenuLink asChild >
-                                        <Link href="https://www.mybitstore.com/p2pads">P2P Trading</Link>
+                                        <Link href="/page-b">P2P Trading</Link>
                                     </NavigationMenuLink>
                                 </NavigationMenuItem>
                                 <NavigationMenuItem>
