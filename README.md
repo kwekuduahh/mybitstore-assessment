@@ -5,6 +5,7 @@ This is a [Next.js](https://nextjs.org) project setup with [`create-next-app`](h
 First, run the development server:
 
 ```bash
+pnpm install
 pnpm dev
 
 ```
@@ -15,12 +16,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Tech Stack & Tools
 
-To learn more about Next.js, take a look at the following resources:
+The project was built using the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Pnpm ](https://pnpm.io/) - It is a fast, disk space efficient package manager.
+- [Next.js ](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Tailwind V4](https://tailwindcss.com/docs/installation/framework-guides) - It's fast, flexible, and reliable.
+- [Shadcn Components ](https://ui.shadcn.com/docs) - learn about Shadcn components and how to set up.
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
